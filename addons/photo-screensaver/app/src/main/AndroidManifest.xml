@@ -18,7 +18,7 @@
         android:banner="@drawable/banner"
         android:supportsRtl="true">
 
-        <!-- `settings put secure screensaver_components com.gathin.photodream/.PhotoDream` (sync.sh does it). -->
+        <!-- `settings put secure screensaver_components com.tronshark.photodream/.PhotoDream` (sync.sh does it). -->
         <service
             android:name=".PhotoDream"
             android:label="@string/dream_name"
@@ -31,7 +31,7 @@
             <meta-data android:name="android.service.dream" android:resource="@xml/dream" />
         </service>
 
-        <!-- The card on cleanyourtv's Home (docs/modules.md): the slideshow at once, Back to leave. -->
+        <!-- The card on applelauncher's Home (docs/modules.md): the slideshow at once, Back to leave. -->
         <activity
             android:name=".SlideshowActivity"
             android:exported="true"
@@ -42,9 +42,9 @@
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="com.gathin.tvhome.category.DOCK_CARD" />
+                <category android:name="com.tronshark.tvhome.category.DOCK_CARD" />
             </intent-filter>
-            <meta-data android:name="com.gathin.tvhome.card" android:resource="@xml/module_card" />
+            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/module_card" />
         </activity>
 
         <!-- Opened by the TV's screensaver settings (xml/dream.xml), which needs it exported. -->
@@ -59,7 +59,7 @@
              it, ordinary apps don't. -->
         <provider
             android:name=".FilesProvider"
-            android:authorities="com.gathin.photodream.files"
+            android:authorities="com.tronshark.photodream.files"
             android:exported="true"
             android:permission="android.permission.WRITE_SECURE_SETTINGS" />
     </application>

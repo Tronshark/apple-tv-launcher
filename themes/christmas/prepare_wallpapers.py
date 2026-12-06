@@ -47,7 +47,7 @@ def fetch(folder, path, sha):
     # kept under its Commons name, so ORIGINALS can never be mistaken for wallpapers/ and its built files
     name = os.path.join(folder, urllib.parse.unquote(path.rsplit("/", 1)[1]))
     if not os.path.exists(name):
-        req = urllib.request.Request(COMMONS + path, headers={"User-Agent": "CleanYourTV-themes (github.com/Gathin23/cleanyourtv)"})
+        req = urllib.request.Request(COMMONS + path, headers={"User-Agent": "Apple Launcher-themes (github.com/Tronshark23/applelauncher)"})
         for attempt in range(5):  # Commons answers 429 to quick runs of downloads; wait and try again
             try:
                 with urllib.request.urlopen(req, timeout=180) as r:

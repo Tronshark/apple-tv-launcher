@@ -5,7 +5,7 @@ and separators float gently in place with staggered offsets and soft tilt, drift
 (±1.6 s), while the last second digit flows continuously upward as a swaying vertical stream that fades at the edges.
 The whole clock drifts imperceptibly around the screen for burn-in protection, drawn live on the TV with no network.
 
-On cleanyourtv's Home it is also a module card, **Floating Clock**: press OK on it to start the clock at once, and
+On applelauncher's Home it is also a module card, **Floating Clock**: press OK on it to start the clock at once, and
 any key to return.
 
 - Package: `io.github.shiruiliu.floatingclock`

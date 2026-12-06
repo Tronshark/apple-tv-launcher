@@ -3,7 +3,7 @@
 A screensaver of a neon city in the rain, or a synthwave sun over a glowing grid, with the clock drifting over
 it. It is drawn on the TV at about 30 frames a second, with no pictures or fonts to download.
 
-On cleanyourtv's Home it is also a module card, **Neon Dream**: press OK to open its screen, where you set
+On applelauncher's Home it is also a module card, **Neon Dream**: press OK to open its screen, where you set
 
 - **Scene**: Rain city or Neon grid;
 - **Colours**: Magenta, Amber or Green;
@@ -12,7 +12,7 @@ On cleanyourtv's Home it is also a module card, **Neon Dream**: press OK to open
 - **Choose screensaver…**: opens the TV's own screensaver menu, where you pick Neon Dream.
 
 Changes apply the next time the screensaver starts. This began as a launcher feature
-([#2262](https://github.com/Gathin23/cleanyourtv/pull/2262)) and moved here so the launcher stays untouched.
+([#2262](https://github.com/Tronshark23/applelauncher/pull/2262)) and moved here so the launcher stays untouched.
 
 - Package: `io.github.smartgenius2.neondream`
 - Author: [@SmartGenius2](https://github.com/SmartGenius2)

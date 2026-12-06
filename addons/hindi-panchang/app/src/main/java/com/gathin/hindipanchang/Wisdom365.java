@@ -1,4 +1,4 @@
-package com.gathin.hindipanchang;
+package com.tronshark.hindipanchang;
 
 import java.time.LocalDate;
 

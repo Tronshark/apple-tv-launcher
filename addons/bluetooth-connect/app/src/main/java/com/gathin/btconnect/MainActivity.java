@@ -1,4 +1,4 @@
-package com.gathin.btconnect;
+package com.tronshark.btconnect;
 
 import android.Manifest;
 import android.annotation.SuppressLint;

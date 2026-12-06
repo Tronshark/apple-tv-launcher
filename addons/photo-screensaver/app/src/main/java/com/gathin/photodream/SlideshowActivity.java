@@ -1,4 +1,4 @@
-package com.gathin.photodream;
+package com.tronshark.photodream;
 
 import android.app.Activity;
 import android.content.Intent;
@@ -7,7 +7,7 @@ import android.view.KeyEvent;
 import android.view.WindowManager;
 
 /**
- * The module card on cleanyourtv's Home: the same scene as the screensaver, right away, until Back. Holding OK
+ * The module card on applelauncher's Home: the same scene as the screensaver, right away, until Back. Holding OK
  * or pressing Menu opens the settings. The screen stays on while it shows.
  */
 public class SlideshowActivity extends Activity {

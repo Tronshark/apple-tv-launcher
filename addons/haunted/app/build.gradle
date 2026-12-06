@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.gathin.haunted'
+    namespace 'com.tronshark.haunted'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'com.gathin.haunted'
+        applicationId 'com.tronshark.haunted'
         minSdk 26
         targetSdk 34
         versionCode 1

@@ -44,7 +44,7 @@ SOURCES = [
 def fetch(folder, path, sha):
     name = os.path.join(folder, os.path.basename(path).replace("%2C", ",").replace("%28", "(").replace("%29", ")"))
     if not os.path.exists(name):
-        req = urllib.request.Request(COMMONS + path, headers={"User-Agent": "CleanYourTV-themes (github.com/Gathin23/cleanyourtv)"})
+        req = urllib.request.Request(COMMONS + path, headers={"User-Agent": "Apple Launcher-themes (github.com/Tronshark23/applelauncher)"})
         for attempt in range(5):  # Commons answers 429 to quick runs of downloads; wait and try again
             try:
                 with urllib.request.urlopen(req, timeout=120) as r:

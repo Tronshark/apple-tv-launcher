@@ -1,4 +1,4 @@
-package com.gathin.hindipanchang;
+package com.tronshark.hindipanchang;
 
 import android.app.Activity;
 import android.app.AlertDialog;

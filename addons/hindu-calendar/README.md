@@ -169,7 +169,7 @@ launcher's own idle-clock activity.
 
 ## Tested on
 
-Noble Skiodo NS 2K SmartTV (Skyworth sunnyvale), Android TV 14, with the CleanYourTV launcher. On the
+Noble Skiodo NS 2K SmartTV (Skyworth sunnyvale), Android TV 14, with the Apple Launcher launcher. On the
 set: the screen, Channel Up/Down paging, D-pad Left/Right across the button row, the City and Region
 pickers, the Rahu Kala, Yamaganda, Gulika and Abhijit rows, and the north Indian, Tamil, Gujarati,
 Marathi and Bengali readings with their own scripts and digits were checked. The month grid was

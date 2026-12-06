@@ -1,6 +1,6 @@
 # Hindi Panchang (`हिंदी पंचांग · विक्रम संवत`)
 
-A modern, sacred-themed Hindu Lunar Panchang and Vikram Samvat calendar module-card add-on for Android TV (`com.gathin.hindipanchang`).
+A modern, sacred-themed Hindu Lunar Panchang and Vikram Samvat calendar module-card add-on for Android TV (`com.tronshark.hindipanchang`).
 
 ![Hindi Panchang on a TV](screenshot.jpg)
 

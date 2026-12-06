@@ -1,4 +1,4 @@
-package com.gathin.newsdream;
+package com.tronshark.newsdream;
 
 import android.content.Context;
 import android.graphics.Color;

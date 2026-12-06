@@ -17,7 +17,7 @@
         android:icon="@drawable/banner"
         android:label="@string/app_name">
 
-        <!-- The settings screen: the app's own tile and, on the cleanyourtv launcher, its module card. -->
+        <!-- The settings screen: the app's own tile and, on the applelauncher launcher, its module card. -->
         <activity
             android:name=".SettingsActivity"
             android:exported="true"
@@ -28,9 +28,9 @@
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="com.gathin.tvhome.category.DOCK_CARD" />
+                <category android:name="com.tronshark.tvhome.category.DOCK_CARD" />
             </intent-filter>
-            <meta-data android:name="com.gathin.tvhome.card" android:resource="@xml/module_card" />
+            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/module_card" />
         </activity>
 
         <!-- The "off the air" screen: translucent, so the picture underneath shows through as it fades out. -->

@@ -12,7 +12,7 @@
         android:label="@string/app_name"
         android:supportsRtl="false">
 
-        <!-- The tile, and the card on cleanyourtv's Home (docs/modules.md): the pond until Back, OK to breathe. -->
+        <!-- The tile, and the card on applelauncher's Home (docs/modules.md): the pond until Back, OK to breathe. -->
         <activity
             android:name=".PondActivity"
             android:exported="true"
@@ -24,9 +24,9 @@
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="com.gathin.tvhome.category.DOCK_CARD" />
+                <category android:name="com.tronshark.tvhome.category.DOCK_CARD" />
             </intent-filter>
-            <meta-data android:name="com.gathin.tvhome.card" android:resource="@xml/module_card" />
+            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/module_card" />
         </activity>
 
         <!-- The screensaver: Settings > System > Ambient mode / Screen saver > Koi Pond (the menu's name depends on the TV). -->

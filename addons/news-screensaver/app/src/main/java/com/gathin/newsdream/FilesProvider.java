@@ -1,4 +1,4 @@
-package com.gathin.newsdream;
+package com.tronshark.newsdream;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;
@@ -13,10 +13,10 @@ import java.io.FileNotFoundException;
  * Lets setup.sh write the two settings files into the app's own files dir. Only those two names, and only for
  * callers holding WRITE_SECURE_SETTINGS (the adb shell).
  *
- *   content write  --uri content://com.gathin.newsdream.files/feeds.txt < /data/local/tmp/feeds.txt
- *   content write  --uri content://com.gathin.newsdream.files/seconds.txt < /data/local/tmp/seconds.txt
- *   content read   --uri content://com.gathin.newsdream.files/feeds.txt
- *   content delete --uri content://com.gathin.newsdream.files/feeds.txt        (back to the default feed)
+ *   content write  --uri content://com.tronshark.newsdream.files/feeds.txt < /data/local/tmp/feeds.txt
+ *   content write  --uri content://com.tronshark.newsdream.files/seconds.txt < /data/local/tmp/seconds.txt
+ *   content read   --uri content://com.tronshark.newsdream.files/feeds.txt
+ *   content delete --uri content://com.tronshark.newsdream.files/feeds.txt        (back to the default feed)
  */
 public class FilesProvider extends ContentProvider {
 

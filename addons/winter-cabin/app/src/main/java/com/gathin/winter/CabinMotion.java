@@ -1,4 +1,4 @@
-package com.gathin.winter;
+package com.tronshark.winter;
 
 /** Small deterministic animation model: no Android, random work, clocks or allocations per frame. */
 public final class CabinMotion {

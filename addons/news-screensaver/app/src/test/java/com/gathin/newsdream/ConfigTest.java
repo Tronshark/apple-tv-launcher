@@ -1,4 +1,4 @@
-package com.gathin.newsdream;
+package com.tronshark.newsdream;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;

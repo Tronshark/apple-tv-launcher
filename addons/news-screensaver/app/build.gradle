@@ -3,11 +3,11 @@ plugins {
 }
 
 android {
-    namespace 'com.gathin.newsdream'
+    namespace 'com.tronshark.newsdream'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'com.gathin.newsdream'
+        applicationId 'com.tronshark.newsdream'
         // Android 8 and up, as the launcher.
         minSdk 26
         targetSdk 34

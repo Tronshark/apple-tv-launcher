@@ -1,4 +1,4 @@
-package com.gathin.photodream;
+package com.tronshark.photodream;
 
 import android.animation.AnimatorSet;
 import android.animation.ObjectAnimator;

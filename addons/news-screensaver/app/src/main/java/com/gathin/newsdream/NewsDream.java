@@ -1,4 +1,4 @@
-package com.gathin.newsdream;
+package com.tronshark.newsdream;
 
 import android.service.dreams.DreamService;
 import android.view.KeyEvent;

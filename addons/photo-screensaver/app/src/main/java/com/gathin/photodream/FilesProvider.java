@@ -1,4 +1,4 @@
-package com.gathin.photodream;
+package com.tronshark.photodream;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;
@@ -13,10 +13,10 @@ import java.io.FileNotFoundException;
  * Lets sync.sh write the pictures into the app's own files dir, so the app owns them. Only the names
  * {@link Media} allows, and only for callers holding WRITE_SECURE_SETTINGS (the adb shell).
  *
- *   content write  --uri content://com.gathin.photodream.files/pictures/sea.jpg < /data/local/tmp/sea.jpg
- *   content write  --uri content://com.gathin.photodream.files/seconds.txt < /data/local/tmp/seconds.txt
- *   content delete --uri content://com.gathin.photodream.files/pictures/sea.jpg
- *   content delete --uri content://com.gathin.photodream.files/pictures      (every picture and clip)
+ *   content write  --uri content://com.tronshark.photodream.files/pictures/sea.jpg < /data/local/tmp/sea.jpg
+ *   content write  --uri content://com.tronshark.photodream.files/seconds.txt < /data/local/tmp/seconds.txt
+ *   content delete --uri content://com.tronshark.photodream.files/pictures/sea.jpg
+ *   content delete --uri content://com.tronshark.photodream.files/pictures      (every picture and clip)
  */
 public class FilesProvider extends ContentProvider {
 

@@ -1,4 +1,4 @@
-package com.gathin.newsdream;
+package com.tronshark.newsdream;
 
 import android.app.Activity;
 import android.app.AlertDialog;

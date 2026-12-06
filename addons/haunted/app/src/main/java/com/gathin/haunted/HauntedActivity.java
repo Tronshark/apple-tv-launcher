@@ -1,4 +1,4 @@
-package com.gathin.haunted;
+package com.tronshark.haunted;
 
 import android.app.Activity;
 import android.os.Bundle;

@@ -1,6 +1,6 @@
 package io.github.tylerbuza.wintercabin;
 
-import com.gathin.winter.CabinMotion;
+import com.tronshark.winter.CabinMotion;
 import org.junit.Test;
 import static org.junit.Assert.*;
 

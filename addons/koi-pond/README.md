@@ -17,7 +17,7 @@ duckweed float at the edges, and light ripples across the floor.
 The pond is drawn at 480x270 and scaled up with sharp pixels, on one render thread at about 30 frames a second, so
 it stays light on a 1 GB TV. The fish, pads, flowers, icon and banner are drawn in code for this add-on.
 
-On cleanyourtv's Home it is a module card, **Koi Pond**:
+On applelauncher's Home it is a module card, **Koi Pond**:
 
 | Key | What it does |
 |---|---|

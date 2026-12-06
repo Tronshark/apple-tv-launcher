@@ -1,4 +1,4 @@
-package com.gathin.newsdream;
+package com.tronshark.newsdream;
 
 /** One item from a feed, cleaned for the screen: plain text, no HTML. */
 final class Headline {

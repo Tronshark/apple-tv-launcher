@@ -3,7 +3,7 @@
 A silent winter room with falling snow, a flickering fireplace, twinkling tree lights, and
 an armchair with a draped throw. Drawn on the TV with Android Canvas; no external assets.
 
-Open the **Winter Cabin** app tile or accept its CleanYourTV module card and press **OK** to
+Open the **Winter Cabin** app tile or accept its Apple Launcher module card and press **OK** to
 view the scene full-screen. **Back** closes the preview. To make it your idle screensaver,
 select **Winter Cabin** in Android TV's screensaver settings (usually under **Device
 Preferences**). Use your TV's existing idle and sleep settings. This is not a Home wallpaper
@@ -35,5 +35,5 @@ Back closed them. The TV was not rebooted or left to reach its idle timeout duri
 
 MIT, under the repository [license](../../LICENSE). Original procedural scene by
 [TylerBuza](https://github.com/TylerBuza) with AI coding assistance. Its Activity and
-DreamService follow CleanYourTV add-on patterns; the Gradle wrapper keeps its upstream
-Apache 2.0 license. Background: [Winter Cabin proposal](https://github.com/Gathin23/cleanyourtv/discussions/4010).
+DreamService follow Apple Launcher add-on patterns; the Gradle wrapper keeps its upstream
+Apache 2.0 license. Background: [Winter Cabin proposal](https://github.com/Tronshark23/applelauncher/discussions/4010).

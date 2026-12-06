@@ -1,4 +1,4 @@
-package com.gathin.photodream;
+package com.tronshark.photodream;
 
 import java.io.File;
 import java.util.ArrayList;

@@ -1,4 +1,4 @@
-package com.gathin.newsdream;
+package com.tronshark.newsdream;
 
 import java.io.File;
 import java.io.FileOutputStream;

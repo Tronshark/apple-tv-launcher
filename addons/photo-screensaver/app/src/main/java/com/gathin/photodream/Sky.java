@@ -1,4 +1,4 @@
-package com.gathin.photodream;
+package com.tronshark.photodream;
 
 /**
  * Time-of-day sky palette: night blues, a warm horizon at dawn and sunset, a glow where the sun sits. Pure maths,

@@ -7,7 +7,7 @@ import android.view.MotionEvent;
 import android.view.View;
 import android.view.WindowManager;
 
-/** The tile and the card on cleanyourtv's Home: starts the floating clock at once until any key. */
+/** The tile and the card on applelauncher's Home: starts the floating clock at once until any key. */
 public class FloatingClockActivity extends Activity {
 
     private FloatingClockView clock;

@@ -1,4 +1,4 @@
-package io.github.cleanyourtv.flock;
+package io.github.applelauncher.flock;
 
 import android.app.Activity;
 import android.os.Bundle;

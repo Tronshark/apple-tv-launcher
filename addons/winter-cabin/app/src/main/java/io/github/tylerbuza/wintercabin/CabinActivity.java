@@ -4,7 +4,7 @@ import android.app.Activity;
 import android.os.Bundle;
 import android.view.View;
 import android.view.WindowManager;
-import com.gathin.winter.WinterCabinView;
+import com.tronshark.winter.WinterCabinView;
 
 /** The TV tile and module card both open the scene at once; Back closes it. */
 public final class CabinActivity extends Activity {

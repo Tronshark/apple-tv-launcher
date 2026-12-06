@@ -1,4 +1,4 @@
-package com.gathin.haunted;
+package com.tronshark.haunted;
 
 import android.content.Context;
 import android.graphics.Bitmap;

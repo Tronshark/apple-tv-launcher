@@ -1,4 +1,4 @@
-package com.gathin.btconnect;
+package com.tronshark.btconnect;
 
 import android.bluetooth.BluetoothA2dp;
 import android.bluetooth.BluetoothClass;

@@ -1,4 +1,4 @@
-The eight wallpapers are original illustrations drawn for CleanYourTV by `make_wallpapers.py`: ranges of
+The eight wallpapers are original illustrations drawn for Apple Launcher by `make_wallpapers.py`: ranges of
 mountains in flat layers of colour, with mist in the valleys, in eight lights from first light to an aurora
 night. They are made from code alone, with no photos, artwork, fonts or other third-party material, and are
 released CC0 1.0.

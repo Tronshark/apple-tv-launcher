@@ -1,4 +1,4 @@
-package com.gathin.winter;
+package com.tronshark.winter;
 
 import android.content.Context;
 import android.graphics.Bitmap;

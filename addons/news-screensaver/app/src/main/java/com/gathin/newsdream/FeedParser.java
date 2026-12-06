@@ -1,4 +1,4 @@
-package com.gathin.newsdream;
+package com.tronshark.newsdream;
 
 import org.xml.sax.Attributes;
 import org.xml.sax.InputSource;

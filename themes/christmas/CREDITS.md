@@ -1,4 +1,4 @@
-`01-sleigh-night.jpg` is an original illustration drawn for CleanYourTV by `make_wallpaper.py` (a snowy night, Santa's sleigh and reindeer, a lit cabin
+`01-sleigh-night.jpg` is an original illustration drawn for Apple Launcher by `make_wallpaper.py` (a snowy night, Santa's sleigh and reindeer, a lit cabin
 and fir trees with string lights), released CC0 1.0. It is no photo and uses no third-party material.
 
 The other six wallpapers are photos from Wikimedia Commons, each under its own licence (CC BY or CC BY-SA), not the

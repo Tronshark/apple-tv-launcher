@@ -1,9 +1,9 @@
 plugins { id 'com.android.application' }
 android {
-    namespace 'com.gathin.hindipanchang'
+    namespace 'com.tronshark.hindipanchang'
     compileSdk 34
     buildFeatures { aidl false }
-    defaultConfig { applicationId 'com.gathin.hindipanchang'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
+    defaultConfig { applicationId 'com.tronshark.hindipanchang'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
     buildTypes { release {
         minifyEnabled true
         shrinkResources true

@@ -1,7 +1,7 @@
 package io.github.tylerbuza.wintercabin;
 
 import android.service.dreams.DreamService;
-import com.gathin.winter.WinterCabinView;
+import com.tronshark.winter.WinterCabinView;
 
 /** Optional system screensaver; Android owns its activation and dismissal. */
 public final class WinterCabinDream extends DreamService {

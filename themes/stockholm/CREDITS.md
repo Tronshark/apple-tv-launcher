@@ -1,4 +1,4 @@
-The eight wallpapers are original illustrations drawn for CleanYourTV by `make_wallpapers.py`: Riddarfjärden
+The eight wallpapers are original illustrations drawn for Apple Launcher by `make_wallpapers.py`: Riddarfjärden
 seen from Södermalm, with Stadshuset, Riddarholmen, Gamla stan and the Royal Palace, in eight lights. They are
 made from code alone, with no photos, artwork, fonts or other third-party material, and are released CC0 1.0.
 

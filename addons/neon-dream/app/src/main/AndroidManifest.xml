@@ -12,7 +12,7 @@
         android:label="@string/app_name"
         android:supportsRtl="false">
 
-        <!-- The tile, and the card on cleanyourtv's Home (docs/modules.md): the options, Preview, Choose screensaver. -->
+        <!-- The tile, and the card on applelauncher's Home (docs/modules.md): the options, Preview, Choose screensaver. -->
         <activity
             android:name=".SettingsActivity"
             android:exported="true"
@@ -23,9 +23,9 @@
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="com.gathin.tvhome.category.DOCK_CARD" />
+                <category android:name="com.tronshark.tvhome.category.DOCK_CARD" />
             </intent-filter>
-            <meta-data android:name="com.gathin.tvhome.card" android:resource="@xml/module_card" />
+            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/module_card" />
         </activity>
 
         <activity

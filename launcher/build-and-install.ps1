@@ -46,10 +46,10 @@ if ($minSdk -and $tvSdk -and [int]$tvSdk -lt $minSdk) {
 # this script keeps no second copy of it. Every step below (build, start, verify, grants) addresses this value.
 $gradleDefault = Select-String -Path 'app\build.gradle' -Pattern "gradleProperty\('launcherApplicationId'\)\.getOrElse\('([^']*)'\)" -ErrorAction SilentlyContinue |
     Select-Object -First 1 | ForEach-Object { $_.Matches[0].Groups[1].Value }
-if (-not $gradleDefault) { $gradleDefault = 'com.gathin.tvhome' }
+if (-not $gradleDefault) { $gradleDefault = 'com.tronshark.tvhome' }
 $appId = if ($LauncherApplicationId) { $LauncherApplicationId } else { $gradleDefault }
 # The activity and service classes stay in the Java namespace, which does not follow the applicationId. With
-# the default identity the two are the same package and the shorthand "-n com.gathin.tvhome/.MainActivity" is
+# the default identity the two are the same package and the shorthand "-n com.tronshark.tvhome/.MainActivity" is
 # what every existing doc shows; under an allowlisted id they differ and the shorthand names a class that does
 # not exist, so the class is spelled out. One prefix gives both forms, as in build-and-install.sh.
 $gradleNamespace = Select-String -Path 'app\build.gradle' -Pattern "^\s*namespace\s+['""]([^'""]*)['""]" -ErrorAction SilentlyContinue |
@@ -191,9 +191,9 @@ function Undo-Handover {
     $back = Get-HomeNow
     if ($enableExit -eq 0 -and $setHomeExit -eq 0 -and $back -like "$StockLauncher/*") { Write-Warning "$StockLauncher owns Home again."; return $true }
     $homeDir = if ($env:USERPROFILE) { $env:USERPROFILE } elseif ($env:HOME) { $env:HOME } else { (Get-Location).Path }
-    $rec = Join-Path $homeDir ("cleanyourtv-handover-" + ($TvHost -replace '[^A-Za-z0-9._-]', '_') + '.txt')
+    $rec = Join-Path $homeDir ("applelauncher-handover-" + ($TvHost -replace '[^A-Za-z0-9._-]', '_') + '.txt')
     $lines = @(
-        "# cleanyourtv: the launcher handover on $TvHost did not finish. From the repo root:",
+        "# applelauncher: the launcher handover on $TvHost did not finish. From the repo root:",
         "tools\venv\Scripts\python.exe tools\tv.py 'pm enable --user 0 $StockLauncher'   # with `$env:TV_HOST='$TvHost'",
         "tools\venv\Scripts\python.exe tools\tv.py 'cmd package set-home-activity --user 0 `$(cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME $StockLauncher | tail -n 1)'",
         "# then check: tools\venv\Scripts\python.exe tools\tv.py '$homeQuery'"
