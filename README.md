@@ -1,6 +1,6 @@
 # Apple Launcher (Android TV)
 
-A lightweight, customizable Android TV launcher based on CleanYourTV, tuned for a TV-friendly home screen experience. Built to work on Android TV / Google TV devices.
+A lightweight, customizable Android TV launcher for a clean TV-friendly home screen experience. Built to work on Android TV / Google TV devices.
 
 **Version:** 1.0  
 **Author:** tronshark  
