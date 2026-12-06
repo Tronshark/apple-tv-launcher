@@ -36,7 +36,7 @@ import java.util.Set;
  * Read once in {@link MainActivity#onCreate}; nothing here touches the network.
  */
 final class Config {
-    private static final String TAG = "TvHome.Config";
+    private static final String TAG = "AppleLauncher.Config";
     static final String FILE_NAME = "config.json";
     static final String WALLPAPER_NAME = "wallpaper.jpg";
     static final String WALLPAPER_VIDEO_NAME = "wallpaper.mp4";

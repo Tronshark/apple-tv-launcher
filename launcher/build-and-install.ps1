@@ -46,10 +46,10 @@ if ($minSdk -and $tvSdk -and [int]$tvSdk -lt $minSdk) {
 # this script keeps no second copy of it. Every step below (build, start, verify, grants) addresses this value.
 $gradleDefault = Select-String -Path 'app\build.gradle' -Pattern "gradleProperty\('launcherApplicationId'\)\.getOrElse\('([^']*)'\)" -ErrorAction SilentlyContinue |
     Select-Object -First 1 | ForEach-Object { $_.Matches[0].Groups[1].Value }
-if (-not $gradleDefault) { $gradleDefault = 'com.tronshark.tvhome' }
+if (-not $gradleDefault) { $gradleDefault = 'com.tronshark.applelauncher' }
 $appId = if ($LauncherApplicationId) { $LauncherApplicationId } else { $gradleDefault }
 # The activity and service classes stay in the Java namespace, which does not follow the applicationId. With
-# the default identity the two are the same package and the shorthand "-n com.tronshark.tvhome/.MainActivity" is
+# the default identity the two are the same package and the shorthand "-n com.tronshark.applelauncher/.MainActivity" is
 # what every existing doc shows; under an allowlisted id they differ and the shorthand names a class that does
 # not exist, so the class is spelled out. One prefix gives both forms, as in build-and-install.sh.
 $gradleNamespace = Select-String -Path 'app\build.gradle' -Pattern "^\s*namespace\s+['""]([^'""]*)['""]" -ErrorAction SilentlyContinue |
@@ -86,7 +86,7 @@ if ($env:SKIP_BUILD -ne '1') {
 # ColorOS TV's com.heytap.tv.launcher stays out of the list below: recognising it would disable
 # the stock home, and the default applicationId is refused as Home on that firmware.
 # docs/devices/oppo-k9-55-oppocnm632.md.
-$knownStock = @('com.google.android.tvlauncher', 'com.google.android.apps.tv.launcherx', 'com.google.android.leanbacklauncher', 'com.mitv.tvhome', 'com.droidlogic.mboxlauncher')
+$knownStock = @('com.google.android.tvlauncher', 'com.google.android.apps.tv.launcherx', 'com.google.android.leanbacklauncher', 'com.mitv.applelauncher', 'com.droidlogic.mboxlauncher')
 # A -StockLauncher none passed in keeps the stock launcher as Home on purpose (stock_home_redirect), so the Home
 # check after the install accepts it (#4070). The none picked below when Home is already ours does not.
 $keepStockHome = $StockLauncher -eq 'none'
@@ -124,9 +124,9 @@ Write-Host "Stock launcher: $StockLauncher"
 $disableStock = if ($StockLauncher -eq 'none') { 'echo stock launcher left alone' } else { "pm disable-user --user 0 $StockLauncher" }
 
 $apk = 'app\build\outputs\apk\release\app-release.apk'
-& $py -I ..\tools\b64push.py $apk /data/local/tmp/tvhome.apk
+& $py -I ..\tools\b64push.py $apk /data/local/tmp/applelauncher.apk
 if ($LASTEXITCODE -ne 0) { throw 'APK upload failed' }
-$out = & $py -I ..\tools\tv.py 'pm install -r /data/local/tmp/tvhome.apk; rm -f /data/local/tmp/tvhome.apk'
+$out = & $py -I ..\tools\tv.py 'pm install -r /data/local/tmp/applelauncher.apk; rm -f /data/local/tmp/applelauncher.apk'
 Write-Host $out
 if ("$out" -match 'INSTALL_FAILED_OLDER_SDK') {
     # The preflight above missed it (getprop did not answer, or an APK built elsewhere): name the real cause.

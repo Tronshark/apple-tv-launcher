@@ -21,7 +21,7 @@ if [ -n "$MIN_SDK" ] && [ -n "$TV_SDK" ] && [ "$TV_SDK" -lt "$MIN_SDK" ]; then
   echo "half would need your own build with a lower minSdk (docs/TROUBLESHOOTING.md)." >&2
   exit 1
 fi
-# The applicationId the APK is built under. Empty leaves app/build.gradle's default (com.tronshark.tvhome),
+# The applicationId the APK is built under. Empty leaves app/build.gradle's default (com.tronshark.applelauncher),
 # which is what every set but the ones below wants. LAUNCHER_APPLICATION_ID=<pkg> overrides it, for firmware
 # that only hands HOME to a launcher installed under a name on its allowlist: Xiaomi China sets on Android 14
 # (HyperOS TV 3) want com.ts.launcher, and the same APK under the default falls through to
@@ -33,15 +33,15 @@ LAUNCHER_APPLICATION_ID="${LAUNCHER_APPLICATION_ID:-}"
 # The default in app/build.gradle, read from the file so this script does not keep a second copy of it. Every
 # step below (build, start, verify, grants) addresses this one value.
 DEFAULT_APPLICATION_ID=$(sed -n "s/.*gradleProperty('launcherApplicationId').getOrElse('\([^']*\)').*/\1/p" app/build.gradle 2>/dev/null | head -n 1 || true)
-[ -n "$DEFAULT_APPLICATION_ID" ] || DEFAULT_APPLICATION_ID=com.tronshark.tvhome
+[ -n "$DEFAULT_APPLICATION_ID" ] || DEFAULT_APPLICATION_ID=com.tronshark.applelauncher
 APP_ID="${LAUNCHER_APPLICATION_ID:-$DEFAULT_APPLICATION_ID}"
 # The activity and service classes stay in the Java namespace, which does not follow the applicationId.
 # With the default identity the two are the same package, and the shorthand component
-# "com.tronshark.tvhome/.MainActivity" is what every existing doc and log shows. Under an allowlisted id they
+# "com.tronshark.applelauncher/.MainActivity" is what every existing doc and log shows. Under an allowlisted id they
 # differ, and the shorthand expands to a class that does not exist - `am start -n com.ts.launcher/.MainActivity`
 # answers "Error type 3: Activity class {com.ts.launcher/com.ts.launcher.MainActivity} does not exist" - so
 # the class has to be spelled out. Prefixing with this one value gives "$APP_ID/.MainActivity" in the default
-# case and "$APP_ID/com.tronshark.tvhome.MainActivity" otherwise, and the same for the accessibility services.
+# case and "$APP_ID/com.tronshark.applelauncher.MainActivity" otherwise, and the same for the accessibility services.
 APP_CLASS_PKG=$(sed -n "s/^[[:space:]]*namespace[[:space:]]*['\"]\([^'\"]*\)['\"].*/\1/p" app/build.gradle 2>/dev/null | head -n 1 || true)
 [ -n "$APP_CLASS_PKG" ] || APP_CLASS_PKG=$DEFAULT_APPLICATION_ID
 if [ "$APP_ID" = "$APP_CLASS_PKG" ]; then
@@ -103,7 +103,7 @@ fi
 # ColorOS TV's com.heytap.tv.launcher stays out of the list below: recognising it would disable
 # the stock home, and the default applicationId is refused as Home on that firmware.
 # docs/devices/oppo-k9-55-oppocnm632.md.
-KNOWN_STOCK_LAUNCHERS="com.google.android.tvlauncher com.google.android.apps.tv.launcherx com.google.android.leanbacklauncher com.mitv.tvhome com.droidlogic.mboxlauncher"
+KNOWN_STOCK_LAUNCHERS="com.google.android.tvlauncher com.google.android.apps.tv.launcherx com.google.android.leanbacklauncher com.mitv.applelauncher com.droidlogic.mboxlauncher"
 # A STOCK_LAUNCHER=none passed in keeps the stock launcher as Home on purpose (stock_home_redirect), so the Home
 # check after the install accepts it (#4070). The none picked below when Home is already ours does not.
 if [ "${STOCK_LAUNCHER:-}" = none ]; then KEEP_STOCK_HOME=1; else KEEP_STOCK_HOME=0; fi
@@ -155,10 +155,10 @@ HOME_QUERY='cmd package resolve-activity --brief -a android.intent.action.MAIN -
 if [ "$STOCK_LAUNCHER" = none ]; then DISABLE_STOCK="echo stock launcher left alone"
 else DISABLE_STOCK="pm disable-user --user 0 $STOCK_LAUNCHER"; fi
 APK=app/build/outputs/apk/release/app-release.apk
-"$PY" -I ../tools/b64push.py "$APK" /data/local/tmp/tvhome.apk
+"$PY" -I ../tools/b64push.py "$APK" /data/local/tmp/applelauncher.apk
 # Install on its own: in the batch below a failed install (e.g. "not enough space" on a full /data)
 # would not stop the stock launcher from being disabled.
-OUT=$("$PY" -I ../tools/tv.py 'pm install -r /data/local/tmp/tvhome.apk; rm -f /data/local/tmp/tvhome.apk')
+OUT=$("$PY" -I ../tools/tv.py 'pm install -r /data/local/tmp/applelauncher.apk; rm -f /data/local/tmp/applelauncher.apk')
 echo "$OUT"
 case "$OUT" in
   *Success*) ;;

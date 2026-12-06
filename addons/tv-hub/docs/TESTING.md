@@ -73,18 +73,18 @@ Install: `adb install -r app/build/outputs/apk/debug/app-debug.apk`. Write down 
 - [ ] Streaming apps: installed known apps are pre-ticked; "Show every TV app" lists the rest; the Home shortcut opens the app; uninstall the app and it disappears from Home.
 
 ### 6. Apple Launcher module card
-On a TV running Apple Launcher (com.tronshark.tvhome) or a fork that keeps its card category:
+On a TV running Apple Launcher (com.tronshark.apple) or a fork that keeps its card category:
 
 ```bash
 adb shell pm dump io.github.maxhayim.tvhub | grep -B2 -A6 DOCK_CARD
 adb shell input keyevent KEYCODE_HOME
-adb logcat -d -s TvHomeCards
+adb logcat -d -s AppleLauncherCards
 ```
 
 - [ ] The prompt names TV Hub, its package and the key's first twelve hex digits. **Keep hidden** leaves the ordinary tile.
 - [ ] Hold OK on Settings > Module cards: set TV Hub to Shown; the card replaces the tile, shows "TV Hub · Live channels" focused, and glows blue in the dock.
 - [ ] OK on the card opens TV Hub; holding OK opens App info.
-- [ ] `adb logcat -d -s TvHomeCards` has no rejection line for io.github.maxhayim.tvhub.
+- [ ] `adb logcat -d -s AppleLauncherCards` has no rejection line for io.github.maxhayim.tvhub.
 - [ ] Uninstall: the card is gone; reinstall the same build: no new prompt.
 
 ### 7. Platforms

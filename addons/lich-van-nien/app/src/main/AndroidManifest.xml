@@ -12,80 +12,80 @@
         <activity-alias android:name=".DayStart" android:targetActivity=".CalendarActivity" android:exported="true"
             android:enabled="true" android:banner="@drawable/banner_start">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
-            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.tvhome.category.DOCK_CARD" /></intent-filter>
-            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/card_start" />
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.apple.category.DOCK_CARD" /></intent-filter>
+            <meta-data android:name="com.tronshark.apple.card" android:resource="@xml/card_start" />
         </activity-alias>
         <activity-alias android:name=".Day0" android:targetActivity=".CalendarActivity" android:exported="true"
             android:enabled="true" android:banner="@drawable/banner_v0">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
-            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.tvhome.category.DOCK_CARD" /></intent-filter>
-            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/card_good" />
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.apple.category.DOCK_CARD" /></intent-filter>
+            <meta-data android:name="com.tronshark.apple.card" android:resource="@xml/card_good" />
         </activity-alias>
         <activity-alias android:name=".Day1" android:targetActivity=".CalendarActivity" android:exported="true"
             android:enabled="true" android:banner="@drawable/banner_v1">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
-            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.tvhome.category.DOCK_CARD" /></intent-filter>
-            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/card_good" />
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.apple.category.DOCK_CARD" /></intent-filter>
+            <meta-data android:name="com.tronshark.apple.card" android:resource="@xml/card_good" />
         </activity-alias>
         <activity-alias android:name=".Day2" android:targetActivity=".CalendarActivity" android:exported="true"
             android:enabled="true" android:banner="@drawable/banner_v2">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
-            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.tvhome.category.DOCK_CARD" /></intent-filter>
-            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/card_good" />
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.apple.category.DOCK_CARD" /></intent-filter>
+            <meta-data android:name="com.tronshark.apple.card" android:resource="@xml/card_good" />
         </activity-alias>
         <activity-alias android:name=".Day3" android:targetActivity=".CalendarActivity" android:exported="true"
             android:enabled="true" android:banner="@drawable/banner_v3">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
-            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.tvhome.category.DOCK_CARD" /></intent-filter>
-            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/card_good" />
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.apple.category.DOCK_CARD" /></intent-filter>
+            <meta-data android:name="com.tronshark.apple.card" android:resource="@xml/card_good" />
         </activity-alias>
         <activity-alias android:name=".Day4" android:targetActivity=".CalendarActivity" android:exported="true"
             android:enabled="true" android:banner="@drawable/banner_v4">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
-            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.tvhome.category.DOCK_CARD" /></intent-filter>
-            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/card_good" />
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.apple.category.DOCK_CARD" /></intent-filter>
+            <meta-data android:name="com.tronshark.apple.card" android:resource="@xml/card_good" />
         </activity-alias>
         <activity-alias android:name=".Day5" android:targetActivity=".CalendarActivity" android:exported="true"
             android:enabled="true" android:banner="@drawable/banner_v5">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
-            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.tvhome.category.DOCK_CARD" /></intent-filter>
-            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/card_good" />
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.apple.category.DOCK_CARD" /></intent-filter>
+            <meta-data android:name="com.tronshark.apple.card" android:resource="@xml/card_good" />
         </activity-alias>
         <activity-alias android:name=".Day6" android:targetActivity=".CalendarActivity" android:exported="true"
             android:enabled="true" android:banner="@drawable/banner_v6">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
-            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.tvhome.category.DOCK_CARD" /></intent-filter>
-            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/card_bad" />
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.apple.category.DOCK_CARD" /></intent-filter>
+            <meta-data android:name="com.tronshark.apple.card" android:resource="@xml/card_bad" />
         </activity-alias>
         <activity-alias android:name=".Day7" android:targetActivity=".CalendarActivity" android:exported="true"
             android:enabled="true" android:banner="@drawable/banner_v7">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
-            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.tvhome.category.DOCK_CARD" /></intent-filter>
-            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/card_bad" />
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.apple.category.DOCK_CARD" /></intent-filter>
+            <meta-data android:name="com.tronshark.apple.card" android:resource="@xml/card_bad" />
         </activity-alias>
         <activity-alias android:name=".Day8" android:targetActivity=".CalendarActivity" android:exported="true"
             android:enabled="true" android:banner="@drawable/banner_v8">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
-            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.tvhome.category.DOCK_CARD" /></intent-filter>
-            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/card_bad" />
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.apple.category.DOCK_CARD" /></intent-filter>
+            <meta-data android:name="com.tronshark.apple.card" android:resource="@xml/card_bad" />
         </activity-alias>
         <activity-alias android:name=".Day9" android:targetActivity=".CalendarActivity" android:exported="true"
             android:enabled="true" android:banner="@drawable/banner_v9">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
-            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.tvhome.category.DOCK_CARD" /></intent-filter>
-            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/card_bad" />
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.apple.category.DOCK_CARD" /></intent-filter>
+            <meta-data android:name="com.tronshark.apple.card" android:resource="@xml/card_bad" />
         </activity-alias>
         <activity-alias android:name=".Day10" android:targetActivity=".CalendarActivity" android:exported="true"
             android:enabled="true" android:banner="@drawable/banner_v10">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
-            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.tvhome.category.DOCK_CARD" /></intent-filter>
-            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/card_bad" />
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.apple.category.DOCK_CARD" /></intent-filter>
+            <meta-data android:name="com.tronshark.apple.card" android:resource="@xml/card_bad" />
         </activity-alias>
         <activity-alias android:name=".Day11" android:targetActivity=".CalendarActivity" android:exported="true"
             android:enabled="true" android:banner="@drawable/banner_v11">
             <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LEANBACK_LAUNCHER" /></intent-filter>
-            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.tvhome.category.DOCK_CARD" /></intent-filter>
-            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/card_bad" />
+            <intent-filter><action android:name="android.intent.action.MAIN" /><category android:name="com.tronshark.apple.category.DOCK_CARD" /></intent-filter>
+            <meta-data android:name="com.tronshark.apple.card" android:resource="@xml/card_bad" />
         </activity-alias>
         <receiver android:name=".DayReceiver" android:exported="true">
             <intent-filter>

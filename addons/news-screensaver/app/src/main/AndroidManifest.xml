@@ -38,9 +38,9 @@
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <category android:name="com.tronshark.tvhome.category.DOCK_CARD" />
+                <category android:name="com.tronshark.apple.category.DOCK_CARD" />
             </intent-filter>
-            <meta-data android:name="com.tronshark.tvhome.card" android:resource="@xml/module_card" />
+            <meta-data android:name="com.tronshark.apple.card" android:resource="@xml/module_card" />
         </activity>
 
         <!-- Opened by the TV's screensaver settings (xml/dream.xml), which needs it exported. -->

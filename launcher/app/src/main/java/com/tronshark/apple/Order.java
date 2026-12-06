@@ -22,7 +22,7 @@ import java.util.Map;
  * dock_apps changes (a rebuild or a pushed theme), the saved order is ignored, so the new dock takes effect until
  * the owner reorders again.
  *
- * Format, UTF-8 text: {@code tvhome-order 1}, then {@code dock <comma-separated dock_apps>}, then optionally
+ * Format, UTF-8 text: {@code applelauncher-order 1}, then {@code dock <comma-separated dock_apps>}, then optionally
  * {@code docked <n>}, then one tile key (component, flattened short) per line. {@code docked} says how many of the
  * first keys are in the dock, for fill_dock false, where an app the owner moved into the dock is not in dock_apps
  * (#499). Files without it (older launchers) leave the dock to dock_apps; an older launcher reads the line as a key
@@ -30,9 +30,9 @@ import java.util.Map;
  */
 final class Order {
 
-    private static final String TAG = "TvHome.Order";
+    private static final String TAG = "AppleLauncher.Order";
     static final String FILE_NAME = "order.txt";
-    private static final String MAGIC = "tvhome-order 1";
+    private static final String MAGIC = "applelauncher-order 1";
     private static final String DOCK = "dock ";
     private static final String DOCKED = "docked ";
 

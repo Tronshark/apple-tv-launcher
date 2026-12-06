@@ -62,7 +62,7 @@ public class ScoreboardActivity extends Activity {
             p.contains("mediashell") ||
             p.contains("launcher") ||
             p.contains("setupwraith") ||
-            p.contains("tvhome") ||
+            p.contains("applelauncher") ||
             p.contains("scoreboard") ||
             p.contains("headphones") ||
             p.contains("weather") ||

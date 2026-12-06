@@ -3214,7 +3214,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     }
 
     private void writeFontDebug(String s) {
-        android.util.Log.i("tvhomefont", s);
+        android.util.Log.i("applelauncherfont", s);
         try {
             java.io.File dir = getExternalFilesDir(null);
             if (dir == null) dir = new java.io.File("/sdcard/Android/data/" + getPackageName() + "/files");
@@ -3223,11 +3223,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             java.io.FileOutputStream os = new java.io.FileOutputStream(f);
             os.write(s.getBytes());
             os.close();
-        } catch (Exception e) { android.util.Log.w("tvhomefont", "write1:" + e); }
+        } catch (Exception e) { android.util.Log.w("applelauncherfont", "write1:" + e); }
         try {
             java.io.FileOutputStream os = new java.io.FileOutputStream(new java.io.File("/sdcard/Download/font-debug.txt"));
             os.write(s.getBytes()); os.close();
-        } catch (Exception e) { android.util.Log.w("tvhomefont", "write2:" + e); }
+        } catch (Exception e) { android.util.Log.w("applelauncherfont", "write2:" + e); }
     }
 
     private void applyTypeface(View v, android.graphics.Typeface tf) {

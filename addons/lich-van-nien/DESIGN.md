@@ -23,7 +23,7 @@ screen is readable from the bed and driven only by the D-pad.
 ## Non-goals
 
 - No changes to `launcher/`, `config.xml`, `work/theme-*`; no `tools/theme.sh`; no reinstalling or
-  force-stopping `com.tronshark.tvhome`. Tile placement on Home belongs to the theme session.
+  force-stopping `com.tronshark.apple`. Tile placement on Home belongs to the theme session.
 - No accessibility service (on this firmware a key-filtering one breaks hold-to-repeat volume).
 - No screensaver, no notifications, no settings screen, no other locales (Vietnamese UI only).
 - No 28 sao (nhị thập bát tú), no tuổi xung/hợp, no personal horoscope.
@@ -58,7 +58,7 @@ screen is readable from the bed and driven only by the D-pad.
 ## How the tile changes daily
 
 - 12 `activity-alias` entries, all targeting `CalendarActivity`, each with both intent filters
-  (`LEANBACK_LAUNCHER`, `com.tronshark.tvhome.category.DOCK_CARD`), the card `meta-data`, and its own
+  (`LEANBACK_LAUNCHER`, `com.tronshark.apple.category.DOCK_CARD`), the card `meta-data`, and its own
   `android:banner`. Variant = (good/bad day) × (hour set). Giờ hoàng đạo depend only on the day's chi,
   and chi pairs six apart share a set, so there are 6 hour sets:
   - Tý/Ngọ: Tý Sửu Mão Ngọ Thân Dậu
@@ -192,7 +192,7 @@ Build `./gradlew --no-daemon testReleaseUnitTest assembleRelease`, `adb -s <tv i
 press Home, answer "Show card" (or Settings hold-OK → Module cards → Shown), screenshot to
 `shots/lvn-home.png` and the detail screen to `shots/lvn-detail.png`, send both to the owner. Simulate the
 midnight switch by broadcasting the receiver's action via adb (explicit component) and confirm the tile
-changes without reinstalling. Check `adb logcat -s TvHomeCards` for rejections. Add a short section at
+changes without reinstalling. Check `adb logcat -s AppleLauncherCards` for rejections. Add a short section at
 the end of `work/README.md`.
 
 ## Left to the builder

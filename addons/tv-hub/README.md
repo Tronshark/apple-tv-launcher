@@ -111,8 +111,8 @@ the hub. Later, go to **Sources > Add a source**.
 
 ## Module card
 
-`AndroidManifest.xml` puts the `com.tronshark.tvhome.category.DOCK_CARD` filter and the
-`com.tronshark.tvhome.card` meta-data on `MainActivity`, the same exported activity as
+`AndroidManifest.xml` puts the `com.tronshark.apple.category.DOCK_CARD` filter and the
+`com.tronshark.apple.card` meta-data on `MainActivity`, the same exported activity as
 `LEANBACK_LAUNCHER`, as [the spec](https://github.com/Tronshark23/applelauncher/blob/main/docs/specs/card.md) requires:
 
 ```xml
