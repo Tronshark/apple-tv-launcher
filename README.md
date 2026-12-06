@@ -1,6 +1,6 @@
 # Apple Launcher (Android TV)
 
-A lightweight, customizable Android TV launcher based on CleanYourTV, tuned for a TV-friendly home screen experience.
+A lightweight, customizable Android TV launcher based on CleanYourTV, tuned for a TV-friendly home screen experience. Built to work on Android TV / Google TV devices.
 
 **Version:** 1.0  
 **Author:** tronshark  
@@ -62,10 +62,11 @@ APK output:
 launcher/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-## Notes
+## Compatibility
 
-- Designed/tested for Android TV (MiTV-AXSO0, Android 9).
-- Some features depend on TV/device support (codecs, screensaver settings path, etc.).
+- Supports Android TV / Google TV devices (Leanback launcher compatible).
+- Tested on Mi TV (MiTV-AXSO0, Android 9).
+- Some features depend on device support (video codecs, screensaver settings path, OEM restrictions).
 
 ## Support
 
