@@ -264,6 +264,24 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private boolean dockRow;
     /** config single_row: every app in the dock's row, scrolling sideways, no grid below. */
     private boolean singleRow;
+    /** accumulate_rows: rows above the focused row stay on screen; the header shrinks instead of scrolling. */
+    private boolean accumulateRows;
+    private int focusedRow;
+    private float headerScale = 1f;
+    private float headerTargetScale = 1f;
+    private float headerGreetingAlpha = 1f;
+    private float headerTargetGreetingAlpha = 1f;
+    private float headerTargetTileScale = 1f;
+    private boolean headerAnimating;
+    private float currentAmpmSp = -1f;
+    private int baseAmpmBottomMarginPx = -1;
+    private android.graphics.Typeface originalAmpmTypeface;
+    private android.graphics.Typeface lightAmpmTypeface;
+    private ValueAnimator headerAnimator;
+    private boolean headerSizesCaptured;
+    private float baseGreetingSp, baseClockSp, baseAmpmSp, baseDateSp, baseShamsiSp, baseLunarSp, baseStatsSp;
+    private TextView headerClock, headerAmpm, headerDate;
+    private int lastItemH, lastGridH;
     /** The highlight springs past its target (config.xml, focus_overshoot); false goes straight there. */
     private boolean focusOvershoot;
     /** Festive skin from the theme (see Festival); applied while it is active today. */
@@ -489,6 +507,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         reducedMotion = cfg.reducedMotion;
         dockRow = cfg.dockRow;
         singleRow = cfg.singleRow;
+        accumulateRows = cfg.accumulateRows && dockRow && !singleRow;
         focusOvershoot = cfg.focusOvershoot;
         festival = cfg.festival;
         festive = festival.active(LocalDate.now());
@@ -662,6 +681,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                     else parent.smoothScrollBy(dx, 0);
                     return true;
                 }
+                if (accumulateRows) return false;
                 if (dockRow && getPosition(child) < COLUMNS) return false;
                 int top = child.getTop() + rect.top;
                 int bottom = top + rect.height();
@@ -698,7 +718,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         });
         if (dockRow) grid.addItemDecoration(new DockDecoration(COLUMNS, density, cinematic, cfg.alwaysShowNames, cfg.dockOpacity, cfg.dockGlass, cfg.dockEvenPadding, cfg.dockBand,
                 singleRow, cfg.dockBandAll));
-        if (cfg.fadeRows) TopFade.attach(grid, 48 * density);
+        if (cfg.fadeRows || accumulateRows) TopFade.attach(grid, (accumulateRows ? 18 : 48) * density);
         // Reduced motion: the tiles are simply there, with no entrance (reloadApps skips it there too).
         if (animations && !reducedMotion) {
             grid.setLayoutAnimation(new LayoutAnimationController(
@@ -720,6 +740,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             int inner = (r - l) - grid.getPaddingLeft() - grid.getPaddingRight();
             int tileW = AppAdapter.tileWidthPx(inner, h, COLUMNS, rowsBelowDock, cfg.dockTitle, cfg.dockRow, density);
             int itemH = AppAdapter.itemHeightPx(AppAdapter.tileHeightPx(tileW), density);
+            lastItemH = Math.round(itemH * (adapter != null ? adapter.tileScale() : 1f));
+            lastGridH = h;
             int dockRow = itemH + (int) (AppAdapter.DOCK_EXTRA_DP * density);   // item height plus DockDecoration offsets
             int gridRows = itemH * rowsBelowDock;
             // Keep the hero below the header when the library is enabled on a short screen,
@@ -734,8 +756,15 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             // A single row never shows the names under its tiles (the title above the row names the app), so the
             // 7dp gap and 22dp label item_app.xml keeps for them would only lift the row: sit it that much lower.
             if (singleRow && !cfg.alwaysShowNames) want += (int) (29 * density);
-            if (grid.getPaddingTop() != want) {
+            if (accumulateRows && MainActivity.this.dockRow && !singleRow) {
+                want = accumulatePaddingTop(h, lastItemH);
+            } else if (accumulateRows) {
+                grid.setClipBounds(null);
+            }
+            boolean holdAccumulatePadding = accumulateRows && headerAnimator != null && headerAnimator.isRunning();
+            if (!holdAccumulatePadding && grid.getPaddingTop() != want) {
                 grid.setPadding(grid.getPaddingLeft(), want, grid.getPaddingRight(), grid.getPaddingBottom());
+                if (accumulateRows) grid.post(this::updateAccumulateClipAfterLayout);
                 // A vertical grid parks the dock on the new padding line by scrolling (onTileFocused); a sideways
                 // row cannot scroll vertically, and the layout request made from inside this layout pass is
                 // dropped, so lay the row out again on the next frame. The glass and the title were placed for the
@@ -753,6 +782,9 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                     });
                     grid.requestLayout();
                 });
+            }
+            if (accumulateRows && MainActivity.this.dockRow && !singleRow && !headerAnimating) {
+                grid.post(this::updateAccumulateClipAfterLayout);
             }
             // Cold start or column count > 4: the first focus can run before the grid has its final width or
             // padding, leaving the glass at the XML design size until a key is pressed.
@@ -1089,6 +1121,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         grid.scrollToPosition(0);
         lastFocused = 0;
         lastFocusedKey = adapter.getItemCount() > 0 ? adapter.keyAt(0) : null;
+        if (accumulateRows) {
+            focusedRow = 0;
+            applyAccumulateHeader(0);
+            scheduleAccumulateScroll();
+        }
         if (stopped) {
             tileRefresh.onHomeAgain();
         } else {
@@ -1168,7 +1205,14 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (showStats) startStats();
         if (gameDay != null) gameDay.start();
         sky.update();
-        wallpaperPlayer.start();
+        if (!firstResumeDone) {
+            firstResumeDone = true;
+            handler.postDelayed(() -> {
+                if (resumed && wallpaperPlayer != null) wallpaperPlayer.start();
+            }, 700);
+        } else {
+            wallpaperPlayer.start();
+        }
         handler.postDelayed(minuteTick, MINUTE_MS);
         if (festive && lamp != null) {
             lamp.start();
@@ -1224,6 +1268,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
      *                 on a return to the same tiles it would only mark a change that didn't happen.
      */
     private void reloadApps(boolean animate, boolean rebuild, boolean entrance) {
+        if (!firstTilesLoaded) {
+            firstTilesLoaded = true;
+            entrance = false;
+        }
         cancelPendingFocusScroll();
         RecyclerView.ViewHolder footer = grid.findViewHolderForAdapterPosition(adapter.appCount());
         final boolean restoreLibrary = adapter.isLibraryAt(adapter.appCount()) && footer != null
@@ -1880,6 +1928,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             });
             return;
         }
+        boolean accumulating = accumulateRows && dockRow && !singleRow && !adapter.isLibraryAt(position);
+        if (accumulating) {
+            focusedRow = COLUMNS > 0 ? position / COLUMNS : 0;
+            applyAccumulateHeader(focusedRow);
+        }
         // Tile rect in root coordinates, using layout positions (ignores the scale animation).
         Rect r = tileRect;
         r.set(0, 0, card.getWidth(), card.getHeight());
@@ -1938,7 +1991,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             int dy = decoratedTop - grid.getPaddingTop();
             // A 1px mismatch used to start a scroll on every dock move. Only scroll when the row is
             // actually off; reduced motion does it in one jump so it does not fight the highlight.
-            boolean scroll = !singleRow && Math.abs(dy) > (int) (8 * density);
+            boolean scroll = !singleRow && !accumulating && Math.abs(dy) > (int) (8 * density);
             if (scroll) {
                 if (!animations || reducedMotion) grid.scrollBy(0, dy);
                 else grid.smoothScrollBy(0, dy);
@@ -1948,15 +2001,230 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             // Below the dock (or in a plain grid) the glow follows the tile without the big name; letting it
             // fade out left the grid on plain black.
             showGlowOnly(position);
-            // Scroll just enough so the whole glass (not only the tile) is visible.
-            revealRect.set(0, -(int) pad * 2, item.getWidth(), item.getHeight() + (int) pad);
-            grid.requestChildRectangleOnScreen(item, revealRect, reducedMotion);
+            if (accumulating) {
+                scheduleAccumulateScroll();
+            } else {
+                // Scroll just enough so the whole glass (not only the tile) is visible.
+                revealRect.set(0, -(int) pad * 2, item.getWidth(), item.getHeight() + (int) pad);
+                grid.requestChildRectangleOnScreen(item, revealRect, reducedMotion);
+            }
+        }
+    }
+
+    private int accumulatePaddingTop(int gridH, int itemH) {
+        int f = Math.max(0, focusedRow);
+        int visibleRows = Math.min(f + 1, 4);
+        int firstRow = f - visibleRows + 1;
+        int dockExtra = firstRow == 0 ? (int) (AppAdapter.DOCK_EXTRA_DP * density) : 0;
+        int contentH = visibleRows * itemH + dockExtra;
+        int bottomRoom = (int) (8 * density);
+        int minTop = (int) (AppAdapter.TOP_ROOM_DP * density);
+        return Math.max(minTop, gridH - bottomRoom - contentH);
+    }
+
+    private int accumulateDesiredScroll() {
+        return accumulateDesiredScrollFor(focusedRow);
+    }
+
+    private int accumulateDesiredScrollFor(int row) {
+        if (grid == null || lastGridH <= 0 || lastItemH <= 0) return 0;
+        int f = Math.max(0, row);
+        int visibleRows = Math.min(f + 1, 4);
+        int firstRow = f - visibleRows + 1;
+        int dockExtra = firstRow == 0 ? (int) (AppAdapter.DOCK_EXTRA_DP * density) : 0;
+        int contentH = visibleRows * lastItemH + dockExtra;
+        int bottomRoom = (int) (8 * density);
+        int minTop = (int) (AppAdapter.TOP_ROOM_DP * density);
+        int gridH = grid != null && grid.getHeight() > 0 ? grid.getHeight() : lastGridH;
+        int avail = Math.max(0, gridH - bottomRoom - minTop);
+        int overflow = Math.max(0, contentH - avail);
+        int desired = firstRow * lastItemH + overflow + (overflow > 0 ? (int) (10 * density) : 0);
+        int maxScroll = Math.max(0, f * lastItemH + lastItemH / 2);
+        return Math.min(desired, maxScroll);
+    }
+
+    private static float tileScaleForRow(int row) {
+        // Icons keep their row-1 size at every row; the header shrinks instead.
+        return 1f;
+    }
+
+    private void scheduleAccumulateScroll() {
+        if (!accumulateRows || grid == null || headerAnimating) return;
+        grid.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
+            public void onGlobalLayout() {
+                grid.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                if (headerAnimating) return;
+                updateAccumulateScrollNow();
+                updateAccumulateClip();
+            }
+        });
+        grid.requestLayout();
+    }
+
+    private void updateAccumulateScrollNow() {
+        if (lastItemH <= 0) return;
+        int f = Math.max(0, focusedRow);
+        int visibleRows = Math.min(f + 1, 4);
+        int firstRow = f - visibleRows + 1;
+        int dockExtra = firstRow == 0 ? (int) (AppAdapter.DOCK_EXTRA_DP * density) : 0;
+        int contentH = visibleRows * lastItemH + dockExtra;
+        int targetBottom = grid.getHeight() - (int) (8 * density);
+        int focusedBottom = grid.getPaddingTop() + contentH - grid.computeVerticalScrollOffset();
+        int dy = focusedBottom - targetBottom;
+        if (dy != 0) {
+            grid.addOnScrollListener(new RecyclerView.OnScrollListener() {
+                @Override
+                public void onScrollStateChanged(RecyclerView rv, int state) {
+                    if (state != RecyclerView.SCROLL_STATE_IDLE) return;
+                    rv.removeOnScrollListener(this);
+                    RecyclerView.ViewHolder vh2 = grid.findViewHolderForAdapterPosition(lastFocused);
+                    if (vh2 != null) {
+                        View card = vh2.itemView.findViewById(R.id.card);
+                        if (card != null && !card.isFocused()) card.requestFocus();
+                    }
+                }
+            });
+            grid.scrollBy(0, dy);
+        } else {
+            grid.post(() -> {
+                RecyclerView.ViewHolder vh2 = grid.findViewHolderForAdapterPosition(lastFocused);
+                if (vh2 != null) {
+                    View card = vh2.itemView.findViewById(R.id.card);
+                    if (card != null && !card.isFocused()) card.requestFocus();
+                }
+            });
+        }
+    }
+
+    private void updateAccumulateClip() {
+        if (!accumulateRows || grid == null) return;
+        // No clip bound: hiding the next row with clipBounds would also block focus from reaching it.
+        // The focused row is placed at the grid's bottom edge instead, so the next row is off-screen.
+        grid.setClipBounds(null);
+    }
+
+    private void updateAccumulateClipAfterLayout() {
+        if (!accumulateRows || grid == null) return;
+        grid.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
+            @Override
+            public void onGlobalLayout() {
+                grid.getViewTreeObserver().removeOnGlobalLayoutListener(this);
+                updateAccumulateClip();
+                if (heroShown && hero != null && clockBlock != null && root != null) {
+                    int[] cl = new int[2];
+                    int[] rl = new int[2];
+                    clockBlock.getLocationInWindow(cl);
+                    root.getLocationInWindow(rl);
+                    float headerBottom = cl[1] - rl[1] + clockBlock.getHeight() + 8 * density;
+                    if (hero.getY() < headerBottom) hero.setY(headerBottom);
+                }
+            }
+        });
+        grid.requestLayout();
+    }
+
+    private void applyAccumulateHeader(int row) {
+        float targetScale = row <= 0 ? 1f : row == 1 ? 0.62f : 0.34f;
+        float targetAlpha = row <= 0 ? 1f : 0f;
+        float targetTileScale = tileScaleForRow(row);
+        captureHeaderSizes();
+        float targetAmpmSp = row >= 2 ? baseClockSp * targetScale * 0.70f : baseAmpmSp * targetScale;
+        if (targetScale == headerTargetScale && targetAlpha == headerTargetGreetingAlpha
+                && targetTileScale == headerTargetTileScale && targetAmpmSp == currentAmpmSp) return;
+        headerTargetScale = targetScale;
+        headerTargetGreetingAlpha = targetAlpha;
+        headerTargetTileScale = targetTileScale;
+        if (headerAnimator != null) headerAnimator.cancel();
+        headerAnimating = false;
+        if (grid != null) grid.setClipBounds(null);
+        if (adapter != null) adapter.setTileScale(targetTileScale);
+        applyHeaderScale(targetScale, targetAlpha, targetAmpmSp);
+        scheduleAccumulateScroll();
+    }
+
+    private void captureHeaderSizes() {
+        if (headerSizesCaptured) return;
+        headerClock = findViewById(R.id.clock);
+        headerAmpm = findViewById(R.id.ampm);
+        headerDate = findViewById(R.id.date);
+        float sd = getResources().getDisplayMetrics().scaledDensity;
+        baseGreetingSp = greeting != null ? greeting.getTextSize() / sd : 18f;
+        baseClockSp = headerClock != null ? headerClock.getTextSize() / sd : 132f;
+        baseAmpmSp = headerAmpm != null ? headerAmpm.getTextSize() / sd : 36f;
+        baseDateSp = headerDate != null ? headerDate.getTextSize() / sd : 22f;
+        baseShamsiSp = shamsiDate != null ? shamsiDate.getTextSize() / sd : 22f;
+        baseLunarSp = lunarDate != null ? lunarDate.getTextSize() / sd : 14f;
+        baseStatsSp = stats != null ? stats.getTextSize() / sd : 14f;
+        currentAmpmSp = baseAmpmSp;
+        originalAmpmTypeface = headerAmpm != null ? headerAmpm.getTypeface() : null;
+        if (headerAmpm != null && headerAmpm.getLayoutParams() instanceof ViewGroup.MarginLayoutParams) {
+            baseAmpmBottomMarginPx = ((ViewGroup.MarginLayoutParams) headerAmpm.getLayoutParams()).bottomMargin;
+        }
+        headerSizesCaptured = true;
+    }
+
+    private android.graphics.Typeface lightAmpmTypeface() {
+        if (lightAmpmTypeface == null) {
+            try {
+                lightAmpmTypeface = getResources().getFont(R.font.outfit_light);
+            } catch (Exception ignored) {
+            }
+        }
+        return lightAmpmTypeface;
+    }
+
+    private void applyHeaderScale(float scale, float greetingAlpha, float ampmSp) {
+        captureHeaderSizes();
+        headerScale = scale;
+        headerGreetingAlpha = greetingAlpha;
+        currentAmpmSp = ampmSp;
+        if (greeting != null) {
+            greeting.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, baseGreetingSp * scale);
+            greeting.setAlpha(greetingAlpha);
+        }
+        if (headerClock != null) {
+            headerClock.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, baseClockSp * scale);
+        }
+        if (headerAmpm != null) {
+            headerAmpm.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, ampmSp);
+            boolean sameMode = ampmSp > baseAmpmSp * scale * 1.01f;
+            try {
+                headerAmpm.setTypeface(sameMode ? lightAmpmTypeface() : originalAmpmTypeface);
+            } catch (Exception ignored) {
+            }
+            if (headerAmpm.getLayoutParams() instanceof ViewGroup.MarginLayoutParams
+                    && baseAmpmBottomMarginPx >= 0) {
+                ViewGroup.MarginLayoutParams lp = (ViewGroup.MarginLayoutParams) headerAmpm.getLayoutParams();
+                int wantMargin = sameMode ? (int) (2 * density) : baseAmpmBottomMarginPx;
+                if (lp.bottomMargin != wantMargin) {
+                    lp.bottomMargin = wantMargin;
+                    headerAmpm.setLayoutParams(lp);
+                }
+            }
+        }
+        if (headerDate != null) {
+            headerDate.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, baseDateSp * scale);
+            headerDate.setAlpha(greetingAlpha);
+            headerDate.setVisibility(greetingAlpha <= 0.01f ? View.GONE : View.VISIBLE);
+        }
+        if (shamsiDate != null) {
+            shamsiDate.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, baseShamsiSp * scale);
+            shamsiDate.setAlpha(greetingAlpha);
+        }
+        if (lunarDate != null) {
+            lunarDate.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, baseLunarSp * scale);
+            lunarDate.setAlpha(greetingAlpha);
+        }
+        if (stats != null) {
+            stats.setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, baseStatsSp * scale);
         }
     }
 
     /** Refits the glass to the focused holder once the grid layout and tile dimensions settle. */
     private void refitGlass() {
         if (isDestroyed() || adapter.appCount() == 0 || libraryFocusPending) return;
+        if (accumulateRows) updateAccumulateClipAfterLayout();
         int pos = Math.max(0, Math.min(lastFocused, adapter.appCount() - 1));
         RecyclerView.ViewHolder vh = grid.findViewHolderForAdapterPosition(pos);
         View card = vh == null ? null : vh.itemView.findViewById(R.id.card);
@@ -1982,6 +2250,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         String label = adapter.labelAt(position);
         int color = adapter.ambientColorAt(position);
         float y = dockTopInRoot - 14 * density - 26 * density - hero.getHeight();
+        if (accumulateRows && clockBlock != null) {
+            int[] loc = new int[2];
+            clockBlock.getLocationInWindow(loc);
+            float headerBottom = loc[1] + clockBlock.getHeight();
+            y = Math.max(y, headerBottom + 8 * density);
+        }
+        final float heroY = y;
         boolean changed = !label.contentEquals(heroName.getText());
         if (cinematic && heroArtAlpha > 0f) showHeroArt(position);
 
@@ -1991,7 +2266,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             hero.animate().cancel();
             ambient.animate().cancel();
             fillHero(position, label);
-            hero.setY(y);
+            hero.setY(heroY);
             hero.setTranslationX(0f);
             hero.setAlpha(1f);
             if (ambientGlow) {
@@ -2007,7 +2282,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             hero.animate().cancel();
             ambient.animate().cancel();
             fillHero(position, label);
-            hero.setY(y);
+            hero.setY(heroY);
             hero.setTranslationX(0f);
             hero.animate().alpha(1f).setDuration(260).start();
             if (ambientGlow) {
@@ -2019,7 +2294,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             if (advancedEffects) hero.animate().cancel();
             hero.animate().alpha(0f).translationX(-12 * density).setDuration(120).withEndAction(() -> {
                 fillHero(position, label);
-                hero.setY(y);
+                hero.setY(heroY);
                 hero.setTranslationX(12 * density);
                 hero.animate().alpha(1f).translationX(0f).setDuration(200).start();
             }).start();
@@ -2036,7 +2311,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 }).start();
             }
         } else {
-            hero.setY(y);
+            hero.setY(heroY);
             // onPause cancels the fade-ins, and a second Home during one lands on the same tile, which starts none:
             // finish them, or the shelf and the glow stay dim until focus moves to another app.
             if (hero.getAlpha() < 1f) hero.animate().alpha(1f).setDuration(260).start();
@@ -2740,6 +3015,15 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         }
     }
 
+    private void requestFocusWhenLaidOut(int pos, int attempts) {
+        RecyclerView.ViewHolder h = grid.findViewHolderForAdapterPosition(pos);
+        if (h != null) {
+            View c = h.itemView.findViewById(R.id.card);
+            if (c != null && c.requestFocus()) return;
+        }
+        if (attempts > 0) grid.postDelayed(() -> requestFocusWhenLaidOut(pos, attempts - 1), 50);
+    }
+
     private void focusTile(int position) {
         libraryFocusPending = false;
         cancelPendingFocusScroll();
@@ -2750,11 +3034,20 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         }
         final int pos = adapter.focusablePosition(Math.max(0, Math.min(position, adapter.appCount() - 1)));
         RecyclerView.ViewHolder vh = grid.findViewHolderForAdapterPosition(pos);
-        if (vh != null) {
-            View card = vh.itemView.findViewById(R.id.card);
+        View card = vh != null ? vh.itemView.findViewById(R.id.card) : null;
+        boolean cardVisible = card != null && card.getGlobalVisibleRect(new Rect());
+        if (vh != null && card != null && cardVisible) {
             // Already focused (e.g. back from an app): no focus change fires, so restore the glass by hand.
             if (card.isFocused()) onTileFocused(pos, card);
             else card.requestFocus();
+            return;
+        }
+        if (accumulateRows && dockRow && !singleRow && pos >= COLUMNS && lastItemH > 0) {
+            int dy = accumulateDesiredScrollFor(pos / COLUMNS) - grid.computeVerticalScrollOffset();
+            if (dy != 0) {
+                grid.scrollBy(0, dy);
+            }
+            requestFocusWhenLaidOut(pos, 12);
             return;
         }
         // Not laid out yet: scroll there, then focus once the scroll settles.
@@ -3136,11 +3429,15 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private final java.util.Map<Integer, CharSequence> topPillLabels = new java.util.HashMap<>();
 
     private static String lastFontDebug = "";
+    private static String appliedFontStyle = null;
+    private boolean firstResumeDone;
+    private boolean firstTilesLoaded;
     private void applyFontStyle(View root) {
         String style = getSharedPreferences(Config.SETTINGS_NAME, MODE_PRIVATE).getString(Config.FONT_STYLE_KEY, "default");
-        writeFontDebug("style=" + style + "\n");
+        if (style.equals(appliedFontStyle)) return;
+        appliedFontStyle = style;
         android.graphics.Typeface tf = resolveFontStyle(style);
-        if (tf == null) { writeFontDebug("style=" + style + "\nNULL(DEFAULT)\n"); return; }
+        if (tf == null) return;
         applyTypeface(root, tf);
         try { if (!style.equals(lastFontDebug)) { lastFontDebug = style; android.widget.Toast.makeText(this, "Font: " + style, android.widget.Toast.LENGTH_SHORT).show(); } } catch (Exception ignored) {}
     }

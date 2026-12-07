@@ -189,6 +189,8 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     private final boolean dockRow;
     /** config single_row: tiles sit in one sideways row, each as wide as a grid column would be. */
     private final boolean singleRow;
+    /** accumulate_rows: tiles shrink as the focused row moves down so the accumulated rows fit. */
+    private float tileScale = 1f;
     /** config always_show_names: the alpha of an unfocused tile's name (0 hides it). */
     private final float restNameAlpha;
     /** cinematic_home: only then does a launch record the last-opened app the shelf uses. */
@@ -417,10 +419,17 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             return new RecyclerView.ViewHolder(row) { };
         }
         View v = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_app, parent, false);
-        float density = parent.getResources().getDisplayMetrics().density;
         int width = parent.getWidth() > 0 ? parent.getWidth() : parent.getMeasuredWidth();
         int inner = width - parent.getPaddingLeft() - parent.getPaddingRight();
-        int w = tileWidthPx(inner, parent.getHeight(), dockSize, rowsBelowDock, dockTitle, dockRow, density), h = tileHeightPx(w);
+        layoutTile(v, inner, parent.getHeight());
+        return new Holder(v, listener, animations, advancedEffects, reducedMotion, restNameAlpha, focusOvershoot);
+    }
+
+    /** Sizes one tile (card, name and icon) for the grid's current width/height and tile scale. */
+    private void layoutTile(View v, int inner, int parentH) {
+        float density = v.getResources().getDisplayMetrics().density;
+        int w = Math.round(tileWidthPx(inner, parentH, dockSize, rowsBelowDock, dockTitle, dockRow, density) * tileScale);
+        int h = tileHeightPx(w);
         View card = v.findViewById(R.id.card);
         ViewGroup.LayoutParams cardLp = card.getLayoutParams();
         cardLp.width = w;
@@ -457,13 +466,17 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
             View label = v.findViewById(R.id.label);
             label.setPadding(label.getPaddingLeft(), label.getPaddingTop(), label.getPaddingRight(), Math.round(4f * density));
         }
-        return new Holder(v, listener, animations, advancedEffects, reducedMotion, restNameAlpha, focusOvershoot);
     }
 
     @Override
     @SuppressWarnings("deprecation")
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         if (isLibraryAt(position)) return;
+        if (holder.itemView.getParent() instanceof RecyclerView) {
+            RecyclerView rv = (RecyclerView) holder.itemView.getParent();
+            int inner = rv.getWidth() - rv.getPaddingLeft() - rv.getPaddingRight();
+            if (inner > 0) layoutTile(holder.itemView, inner, rv.getHeight());
+        }
         Holder h = (Holder) holder;
         Entry e = items.get(position);
         if (e.kind == Entry.EMPTY) {
@@ -574,6 +587,15 @@ public class AppAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
     }
 
     int appCount() { return items.size(); }
+
+    float tileScale() { return tileScale; }
+
+    void setTileScale(float scale) {
+        if (scale != tileScale) {
+            tileScale = scale;
+            notifyDataSetChanged();
+        }
+    }
 
     boolean isLibraryAt(int position) { return showLibrary && position == items.size(); }
 

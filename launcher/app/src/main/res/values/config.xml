@@ -538,6 +538,11 @@
          The grid then draws into a hardware layer, about 6 MB of graphics memory at 1080p, so it is off by default.
          Can also be set with "fade_rows": true in a theme's config.json. -->
     <bool name="fade_rows">false</bool>
+    <!-- Apple Launcher accumulating rows: rows above the focused row stay fully visible instead of being
+         scrolled/clipped; the greeting fades and the clock/date shrink as focus moves down, and only the
+         oldest row veils/leaves when four rows no longer fit. Can also be set with "accumulate_rows" in a
+         theme's config.json. -->
+    <bool name="accumulate_rows">true</bool>
     <!-- Minutes Home may sit untouched before it shows the clock screensaver (ClockActivity); 0 turns it off.
          Unlike the system screensaver this never starts over live TV or an app, which matters on TVs whose
          Live TV window does not keep the screen on (CVTE): there the system screensaver would start in the
